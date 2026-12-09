@@ -34,6 +34,7 @@ function MobileHeader({ onSubscribeClick, session }) {
     ["Highlights", "/highlights"],
     ["Research", "/research-packs"],
     ["Macro", "/macro"],
+    ["Letters", "/letters"],
     ["Performance", "/performance"],
     ["About", "/about"],
     ["Contact", "/contact"],
@@ -70,7 +71,7 @@ function MobileHeader({ onSubscribeClick, session }) {
 
       <div
         className={`overflow-hidden transition-[max-height] duration-300 ease-out ${
-          open ? "max-h-96" : "max-h-0"
+          open ? "max-h-[34rem]" : "max-h-0"
         }`}
       >
         <div className="bg-black/80 backdrop-blur-sm border-b border-gray-800">
@@ -786,6 +787,8 @@ export default function AtlanticWalkResearch({ reports = [] }) {
                 ["Highlights", "/highlights"],
                 ["Research", "/research-packs"],
                 ["Macro", "/macro"],
+                ["Letters", "/letters"],
+    ["Letters", "/letters"],
                 ["Performance", "/performance"],
                 ["About", "/about"],
                 ["Contact", "/contact"],

@@ -3,6 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { reportsMeta } from '../data/reportsMeta';
 import { macroMeta } from '../data/macroMeta';
+import { lettersMeta } from '../data/lettersMeta';
 import NewsletterModal from '../components/Newsletter';
 import SiteNav from '../components/SiteNav';
 
@@ -45,7 +46,7 @@ export default function HighlightsPage({ reports }) {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-white">Highlights</h1>
           <p className="text-gray-300 text-base mt-1">
-            The three most recent reports across all research.
+            The three most recent publications across research, macro, and letters.
           </p>
         </div>
 
@@ -60,7 +61,11 @@ export default function HighlightsPage({ reports }) {
             >
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
-                  {r.type === 'macro' ? (
+                  {r.type === 'letter' ? (
+                    <span className="text-xs text-gray-300 border border-gray-600 rounded px-1.5 py-0.5 leading-none shrink-0">
+                      LETTER
+                    </span>
+                  ) : r.type === 'macro' ? (
                     <span className="text-xs text-gray-300 border border-gray-600 rounded px-1.5 py-0.5 leading-none shrink-0">
                       MACRO
                     </span>
@@ -136,7 +141,13 @@ export async function getStaticProps() {
     href: `/macro/${r.slug}`,
   }));
 
-  const reports = [...equity, ...macro]
+  const letters = lettersMeta.map((r) => ({
+    ...r,
+    type: 'letter',
+    href: `/letters/${r.slug}`,
+  }));
+
+  const reports = [...equity, ...macro, ...letters]
     .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
     .slice(0, 3);
 
